@@ -1,4 +1,6 @@
-import { appendFileSync, readFileSync } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { appendFileSync, readFileSync, renameSync, unlink, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -12,9 +14,27 @@ const usage = [
   'shiftkat replay --db FILE --input FILE.jsonl',
   'shiftkat status --db FILE',
   'shiftkat dsh-scan --db FILE --input session.v4.jsonl.zstd',
-  'shiftkat serve-dsh --db FILE --input session.v4.jsonl.zstd [--port 0]',
-  'shiftkat serve --db FILE [--dsh-log FILE | --dsh-root DIR] [--codex-db FILE] [--zcode-db FILE] [--claude-root DIR] [--port 0]',
+  'shiftkat serve-dsh --db FILE --input session.v4.jsonl.zstd [--port 0] [--open]',
+  'shiftkat serve --db FILE [--dsh-log FILE | --dsh-root DIR] [--codex-db FILE] [--zcode-db FILE] [--claude-root DIR] [--port 0] [--open]',
 ].join('\n');
+
+function openPairedDashboard(database: string, url: string) {
+  const pairing = database + '.pairing';
+  const temp = pairing + '.' + randomUUID() + '.tmp';
+  try {
+    writeFileSync(temp, process.pid + ' ' + url + '\n', { mode: 0o600, flag: 'wx' });
+    renameSync(temp, pairing);
+  } catch {
+    unlink(temp, () => {}); // A failed write may have left a partial private file.
+    console.error('Could not save the local pairing shortcut.');
+  }
+  execFile('open', [url], error => {
+    if (error) {
+      console.error('The browser could not open. Use the private link below.');
+      console.log(url);
+    }
+  });
+}
 
 function receiverPath(db: string, channel: Channel): string {
   return `${db}.${channel}.jsonl`;
@@ -34,6 +54,7 @@ function main() {
     allowPositionals: true,
     options: {
       db: { type: 'string' }, input: { type: 'string' }, port: { type: 'string' }, help: { type: 'boolean' },
+      open: { type: 'boolean' },
       'dsh-log': { type: 'string' }, 'codex-db': { type: 'string' }, 'zcode-db': { type: 'string' },
       'dsh-root': { type: 'string' }, 'claude-root': { type: 'string' },
     },
@@ -60,11 +81,14 @@ function main() {
     const { server, token } = startMonitorServer(sources, path, port);
     server.once('listening', () => {
       const address = server.address();
-      if (address && typeof address !== 'string') console.log(`http://127.0.0.1:${address.port}/connect/${token}`);
+      if (!address || typeof address === 'string') return;
+      const url = `http://127.0.0.1:${address.port}/connect/${token}`;
+      if (values.open && process.platform === 'darwin') openPairedDashboard(path, url);
+      else console.log(url);
     });
     return;
   }
-  if (values.port !== undefined) throw new Error(usage);
+  if (values.port !== undefined || values.open) throw new Error(usage);
   if (command === 'dsh-scan' && values.input) {
     const engine = new Engine(path);
     try {

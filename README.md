@@ -5,8 +5,8 @@
 **ShiftKat** shows which coding agents are still working and which ones need you. It reads local session records from Codex, Claude Code, DeepSeek Harness, and ZCode. A question about when to retire the old login screen or a file ready for review goes to the top of the dashboard. Open any row to see the agent’s current task, elapsed time, and what it is waiting for.
 
 <p align="center">
+  <a href="#quick-start"><strong>Start on macOS</strong></a> ·
   <a href="#demo">Try the offline demo</a> ·
-  <a href="#quick-start">Connect your agents</a> ·
   <a href="#event-flow">How alerts work</a> ·
   <a href="#notifications">Set up notifications</a> ·
   <a href="#team-image">Share a team snapshot</a>
@@ -16,19 +16,26 @@
 
 <p align="center"><sub>20 agents, 4 things to handle. The other 16 are grouped by client and remain searchable.</sub></p>
 
-<a name="demo"></a>
-
-## Try the offline demo
-
-[Download the source ZIP](https://github.com/hzqroll/shift_kat/archive/refs/heads/main.zip), unzip it, and open `overview/index.html` in a browser. Keep the whole `overview/` folder together. The demo includes its own sample sessions and runs offline.
-
-The dashboard UI is in Chinese. To try a context alert, paste **接口联调** (API integration) into the team search box. Open the matching row to see context usage, the current task, and a handoff summary you can copy into a fresh session. Select **查看这条链路** (Trace this event) to follow it through the system. In the demo, bot tests simulate delivery locally.
-
 <a name="quick-start"></a>
 
-## Connect your agents
+## Start on macOS with one double-click
 
-On macOS, install **Node.js 24 or later** and npm, then run the following commands in a terminal. If you already extracted the ZIP, open the project directory and start at `npm ci`.
+**[Download the project ZIP](https://github.com/hzqroll/shift_kat/archive/refs/heads/main.zip), unzip it, and double-click `Start ShiftKat.command` in Finder.** Your browser opens directly to your paired dashboard.
+
+The first launch needs an internet connection. The launcher uses an existing Node.js 24+ and npm, or downloads a verified copy for this project on Intel and Apple Silicon Macs running macOS 13.5 or later. It installs the dependencies and builds ShiftKat for you.
+
+Leave the Terminal window open while you work. You can close the browser and keep receiving enabled alerts. Double-click again to reopen the dashboard. Press `Ctrl+C` in the original window to stop the service. The next launch uses the same `.local/shiftkat.sqlite` database.
+
+Already in the project folder in Terminal? Run the same launcher with one command.
+
+```sh
+bash "Start ShiftKat.command"
+```
+
+Start a task in a supported client. In **工作台** (Dashboard), open its row to see elapsed time and whether it is waiting for you or for a tool.
+
+<details>
+<summary><strong>Manual startup with your own Node.js 24+ and npm</strong></summary>
 
 ```sh
 git clone https://github.com/hzqroll/shift_kat.git
@@ -39,9 +46,9 @@ mkdir -p .local
 npm run -s shiftkat -- serve --db .local/shiftkat.sqlite
 ```
 
-1. **Open the full pairing URL printed in the terminal.** It grants access to your local session records. Keep it private.
-2. Start a task in any supported client. In **工作台** (Dashboard), open its row to see the current action, total session time, and time spent waiting. The row distinguishes waiting for your answer from waiting for a tool to return.
-3. **Leave the service running.** It listens on `127.0.0.1` and continues collecting events and sending enabled notifications when you close the browser. Press `Ctrl+C` to stop it. Restart with the same `--db` path to pick up the existing records.
+Open the full private pairing URL printed in the terminal. The service listens on `127.0.0.1`. If you already started it manually, the launcher reopens it. A new browser may need that original pairing URL once.
+
+</details>
 
 <details>
 <summary><strong>Supported clients and custom source paths</strong></summary>
@@ -53,9 +60,17 @@ npm run -s shiftkat -- serve --db .local/shiftkat.sqlite
 | DeepSeek Harness (DSH) | `~/.dsh/sessions/` | v4 logs, tool calls, approval requests, and their responses | `--dsh-root DIR` or `--dsh-log FILE` |
 | ZCode | `~/.zcode/cli/db/db.sqlite` | Tool runs, retries, results, and turn completion | `--zcode-db FILE` |
 
-ShiftKat also honors `CODEX_HOME` for Codex and `CLAUDE_CONFIG_DIR` for Claude Code. Append an override to the `serve` command to change a source path. Check the connection under **查看采集来源** (View sources) at the foot of the dashboard or **采集入库** (Ingestion) in Diagnostics.
+ShiftKat also honors `CODEX_HOME` for Codex and `CLAUDE_CONFIG_DIR` for Claude Code. Pass an override to the launcher from Terminal or append it to the manual `serve` command. Check the connection under **查看采集来源** (View sources) at the foot of the dashboard or **采集入库** (Ingestion) in Diagnostics.
 
 </details>
+
+<a name="demo"></a>
+
+## Try the offline demo
+
+[Download the source ZIP](https://github.com/hzqroll/shift_kat/archive/refs/heads/main.zip), unzip it, and open `overview/index.html` in a browser. Keep the whole `overview/` folder together. The demo includes its own sample sessions and runs offline.
+
+The dashboard UI is in Chinese. To try a context alert, paste **接口联调** (API integration) into the team search box. Open the matching row to see context usage, the current task, and a handoff summary you can copy into a fresh session. Select **查看这条链路** (Trace this event) to follow it through the system. In the demo, bot tests simulate delivery locally.
 
 <a name="event-flow"></a>
 
@@ -91,12 +106,12 @@ Both group channels are off by default. Choose the alert types for each group, s
 
 By default, ShiftKat shows what the client recorded. Connect a Chat Completions-compatible model to summarize progress and explain the implications of a pending decision. If the model is slow or its explanation lacks supporting evidence, the dashboard shows the original question. Open **AI 判断依据** (Evidence for the AI explanation) in session details to inspect the cited records.
 
-Set these variables in the terminal where you start the service. This example assumes a compatible local endpoint. Replace the model name with one your endpoint serves.
+Stop the running service, then launch it from the terminal with these variables set. This example assumes a compatible local endpoint. Replace the model name with one your endpoint serves.
 
 ```sh
 export SHIFTKAT_AI_URL='http://127.0.0.1:11434/v1/chat/completions'
 export SHIFTKAT_AI_MODEL='your-model-name'
-npm run -s shiftkat -- serve --db .local/shiftkat.sqlite
+bash "Start ShiftKat.command"
 ```
 
 If the endpoint requires authentication, set `SHIFTKAT_AI_KEY` in the environment. When you choose a remote model, ShiftKat sends the session evidence used for the explanation to that endpoint.

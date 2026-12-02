@@ -5,8 +5,8 @@
 同时开着几个编码会话，最容易漏掉的是那个已经停下来等你回答的 agent。**ShiftKat** 把 Codex、Claude Code、DeepSeek Harness 和 ZCode 的本机工作记录放进一张清单。你先看到要答的问题、要验收的文件，再看其他人跑到了哪一步。
 
 <p align="center">
+  <a href="#quick-start"><strong>Mac 一键启动</strong></a> ·
   <a href="#demo">体验离线演示</a> ·
-  <a href="#quick-start">接入本机会话</a> ·
   <a href="#event-flow">查看提醒流程</a> ·
   <a href="#notifications">配置通知</a> ·
   <a href="#team-image">分享团队工作图</a>
@@ -16,19 +16,26 @@
 
 <p align="center"><sub>离线演示画面 · 20 个 agent 中有 4 件事等你处理。其余会话按客户端收起，搜索仍能找到每一个任务。</sub></p>
 
-<a name="demo"></a>
-
-## 先试演示
-
-[下载源码 ZIP](https://github.com/hzqroll/shift_kat/archive/refs/heads/main.zip)，解压后用浏览器打开 `overview/index.html`。保留完整的 `overview/` 目录即可离线体验，示例数据随网页提供。
-
-试着在团队清单搜索「接口联调」。打开这行，你会看到上下文已用多少、当前还在做什么，以及可以复制到新会话的交接摘要。点「查看这条链路」，能继续追踪这件事经过了哪些处理节点。演示中的机器人测试只在页面内模拟。
-
 <a name="quick-start"></a>
 
-## 接入本机会话
+## Mac 一键启动
 
-准备好 **Node.js 24 或更高版本**和 npm。在 macOS 终端运行以下命令。已经下载并解压源码的读者可以直接在项目目录从 `npm ci` 开始。
+**[下载项目 ZIP](https://github.com/hzqroll/shift_kat/archive/refs/heads/main.zip)，解压，在访达里双击 `Start ShiftKat.command`。** 浏览器会自动打开并配对到你的工作台。
+
+首次启动需要联网。脚本优先使用已有的 Node.js 24+ 和 npm。若未安装，会在项目目录下载并校验适用于这台 Mac 的运行时，再自动装依赖和构建。自动下载支持 macOS 13.5 及以上的 Intel 和 Apple Silicon Mac。
+
+使用时保留启动的终端窗口，关掉网页也能收到已开启的提醒。再次双击可回到已有工作台。在原窗口按 `Ctrl+C` 停止服务，下次启动会继续使用 `.local/shiftkat.sqlite` 里的工作记录。
+
+如果已经在终端进入项目目录，只需运行这一行。
+
+```sh
+bash "Start ShiftKat.command"
+```
+
+照常在任一支持的客户端开始任务，回到「工作台」点开对应行，就能看到会话已运行多久，以及它在等你答复还是等工具返回。
+
+<details>
+<summary><strong>使用已有的 Node.js 24+ 和 npm 手动启动</strong></summary>
 
 ```sh
 git clone https://github.com/hzqroll/shift_kat.git
@@ -39,9 +46,9 @@ mkdir -p .local
 npm run -s shiftkat -- serve --db .local/shiftkat.sqlite
 ```
 
-1. **打开终端打印的完整连接链接**，在浏览器里配对。这个链接用于访问你自己的工作记录，请保存在本机。
-2. 照常在任意一个支持的客户端里开始一轮任务。回到「工作台」，点一行查看当前动作、会话总耗时和已等待时间。等待会注明对象，例如「等你答复」或「等工具返回」。
-3. **保持终端里的服务运行**。它只监听 `127.0.0.1`，关闭网页后仍会采集和投递已开启的提醒。按 `Ctrl+C` 停止服务，再用同一个 `--db` 路径启动可继续使用已有记录。
+打开终端打印的完整私人配对链接。服务只监听 `127.0.0.1`。如果之前已手动启动，双击脚本会打开原来的服务。换浏览器时，可能需要用原终端的链接配对一次。
+
+</details>
 
 <details>
 <summary><strong>支持的客户端与自定义采集路径</strong></summary>
@@ -53,9 +60,17 @@ npm run -s shiftkat -- serve --db .local/shiftkat.sqlite
 | DeepSeek Harness（DSH） | `~/.dsh/sessions/` | v4 日志、工具调用、原生审批及对应答复 | `--dsh-root DIR` 或 `--dsh-log FILE` |
 | ZCode | `~/.zcode/cli/db/db.sqlite` | 工具运行、重试、结果及轮次结束 | `--zcode-db FILE` |
 
-Codex 和 Claude Code 也会分别读取 `CODEX_HOME` 和 `CLAUDE_CONFIG_DIR`。如需改路径，把相应参数加到 `serve` 命令末尾。工作台底部的「查看采集来源」以及运行诊断里的「采集入库」都能核对连接状态。
+Codex 和 Claude Code 也会分别读取 `CODEX_HOME` 和 `CLAUDE_CONFIG_DIR`。如需改路径，可以在终端启动脚本时传入相应参数，也可以把参数加到手动启动的 `serve` 命令末尾。工作台底部的「查看采集来源」以及运行诊断里的「采集入库」都能核对连接状态。
 
 </details>
+
+<a name="demo"></a>
+
+## 先试演示
+
+[下载源码 ZIP](https://github.com/hzqroll/shift_kat/archive/refs/heads/main.zip)，解压后用浏览器打开 `overview/index.html`。保留完整的 `overview/` 目录即可离线体验，示例数据随网页提供。
+
+试着在团队清单搜索「接口联调」。打开这行，你会看到上下文已用多少、当前还在做什么，以及可以复制到新会话的交接摘要。点「查看这条链路」，能继续追踪这件事经过了哪些处理节点。演示中的机器人测试只在页面内模拟。
 
 <a name="event-flow"></a>
 
@@ -91,12 +106,12 @@ Codex 和 Claude Code 也会分别读取 `CODEX_HOME` 和 `CLAUDE_CONFIG_DIR`。
 
 默认使用原生会话证据。配置兼容 Chat Completions 的模型后，ShiftKat 会尝试把进展和待决问题的影响说清楚。模型响应慢或缺少依据时，工作台仍显示原始问题。展开会话详情里的「AI 判断依据」可核对实际引用。
 
-在启动服务的终端里设置以下变量，再启动或重启服务。示例假定本机已有兼容接口，请将模型名替换为该服务实际提供的名称。
+先停止正在运行的服务，再在终端设置以下变量并启动。示例假定本机已有兼容接口，请将模型名替换为该服务实际提供的名称。
 
 ```sh
 export SHIFTKAT_AI_URL='http://127.0.0.1:11434/v1/chat/completions'
 export SHIFTKAT_AI_MODEL='你的模型名'
-npm run -s shiftkat -- serve --db .local/shiftkat.sqlite
+bash "Start ShiftKat.command"
 ```
 
 接口需要鉴权时，通过环境变量 `SHIFTKAT_AI_KEY` 提供密钥。选择远程模型时，用于解释的会话证据会发送到你配置的服务地址。
