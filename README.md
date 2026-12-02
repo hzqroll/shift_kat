@@ -1,32 +1,34 @@
-<h1 align="center"><img src="docs/assets/shiftkat-cover.png" alt="ShiftKat 实时哨兵 · 本地多 Agent 工作台" width="100%"></h1>
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-同时开着几个编码会话，最容易漏掉的是那个已经停下来等你回答的 agent。**ShiftKat** 把 Codex、Claude Code、DeepSeek Harness 和 ZCode 的本机工作记录放进一张清单。你先看到要答的问题、要验收的文件，再看其他人跑到了哪一步。
+<h1 align="center"><img src="docs/assets/shiftkat-cover-en.png" alt="ShiftKat · A local dashboard for coding agents" width="100%"></h1>
+
+**ShiftKat** shows which coding agents are still working and which ones need you. It reads local session records from Codex, Claude Code, DeepSeek Harness, and ZCode. A question about when to retire the old login screen or a file ready for review goes to the top of the dashboard. Open any row to see the agent’s current task, elapsed time, and what it is waiting for.
 
 <p align="center">
-  <a href="#demo">体验离线演示</a> ·
-  <a href="#quick-start">接入本机会话</a> ·
-  <a href="#event-flow">查看提醒流程</a> ·
-  <a href="#notifications">配置通知</a> ·
-  <a href="#team-image">分享团队工作图</a>
+  <a href="#demo">Try the offline demo</a> ·
+  <a href="#quick-start">Connect your agents</a> ·
+  <a href="#event-flow">How alerts work</a> ·
+  <a href="#notifications">Set up notifications</a> ·
+  <a href="#team-image">Share a team snapshot</a>
 </p>
 
-[![20 个演示 agent 的工作台。16 个正常运行，4 个需要关注，最上方是旧登录入口保留多久的待答问题。](overview/workspace-preview.png)](overview/workspace-preview.png)
+[![ShiftKat dashboard with 20 demo agents. Four need attention. The first asks how long to keep the old login screen.](overview/workspace-preview.png)](overview/workspace-preview.png)
 
-<p align="center"><sub>离线演示画面 · 20 个 agent 中有 4 件事等你处理。其余会话按客户端收起，搜索仍能找到每一个任务。</sub></p>
+<p align="center"><sub>20 agents, 4 things to handle. The other 16 are grouped by client and remain searchable.</sub></p>
 
 <a name="demo"></a>
 
-## 先试演示
+## Try the offline demo
 
-[下载源码 ZIP](https://github.com/hzqroll/shift_kat/archive/refs/heads/main.zip)，解压后用浏览器打开 `overview/index.html`。保留完整的 `overview/` 目录即可离线体验，示例数据随网页提供。
+[Download the source ZIP](https://github.com/hzqroll/shift_kat/archive/refs/heads/main.zip), unzip it, and open `overview/index.html` in a browser. Keep the whole `overview/` folder together. The demo includes its own sample sessions and runs offline.
 
-试着在团队清单搜索「接口联调」。打开这行，你会看到上下文已用多少、当前还在做什么，以及可以复制到新会话的交接摘要。点「查看这条链路」，能继续追踪这件事经过了哪些处理节点。演示中的机器人测试只在页面内模拟。
+The dashboard UI is in Chinese. To try a context alert, paste **接口联调** (API integration) into the team search box. Open the matching row to see context usage, the current task, and a handoff summary you can copy into a fresh session. Select **查看这条链路** (Trace this event) to follow it through the system. In the demo, bot tests simulate delivery locally.
 
 <a name="quick-start"></a>
 
-## 接入本机会话
+## Connect your agents
 
-准备好 **Node.js 24 或更高版本**和 npm。在 macOS 终端运行以下命令。已经下载并解压源码的读者可以直接在项目目录从 `npm ci` 开始。
+On macOS, install **Node.js 24 or later** and npm, then run the following commands in a terminal. If you already extracted the ZIP, open the project directory and start at `npm ci`.
 
 ```sh
 git clone https://github.com/hzqroll/shift_kat.git
@@ -37,86 +39,86 @@ mkdir -p .local
 npm run -s shiftkat -- serve --db .local/shiftkat.sqlite
 ```
 
-1. **打开终端打印的完整连接链接**，在浏览器里配对。这个链接用于访问你自己的工作记录，请保存在本机。
-2. 照常在任意一个支持的客户端里开始一轮任务。回到「工作台」，点一行查看当前动作、会话总耗时和已等待时间。等待会注明对象，例如「等你答复」或「等工具返回」。
-3. **保持终端里的服务运行**。它只监听 `127.0.0.1`，关闭网页后仍会采集和投递已开启的提醒。按 `Ctrl+C` 停止服务，再用同一个 `--db` 路径启动可继续使用已有记录。
+1. **Open the full pairing URL printed in the terminal.** It grants access to your local session records. Keep it private.
+2. Start a task in any supported client. In **工作台** (Dashboard), open its row to see the current action, total session time, and time spent waiting. The row distinguishes waiting for your answer from waiting for a tool to return.
+3. **Leave the service running.** It listens on `127.0.0.1` and continues collecting events and sending enabled notifications when you close the browser. Press `Ctrl+C` to stop it. Restart with the same `--db` path to pick up the existing records.
 
 <details>
-<summary><strong>支持的客户端与自定义采集路径</strong></summary>
+<summary><strong>Supported clients and custom source paths</strong></summary>
 
-| 客户端 | 默认读取位置 | 可以核对的记录 | 自定义参数 |
+| Client | Default source | What ShiftKat can show | Override |
 | --- | --- | --- | --- |
-| Codex | `~/.codex/state_5.sqlite` 与同目录下的 `sessions/` | 轮次、工具动作、结构化提问、来源提供的上下文采样 | `--codex-db FILE` |
-| Claude Code | `~/.claude/projects/` | 会话及子任务、工具回执、`AskUserQuestion` 的提问与答复 | `--claude-root DIR` |
-| DeepSeek Harness（DSH） | `~/.dsh/sessions/` | v4 日志、工具调用、原生审批及对应答复 | `--dsh-root DIR` 或 `--dsh-log FILE` |
-| ZCode | `~/.zcode/cli/db/db.sqlite` | 工具运行、重试、结果及轮次结束 | `--zcode-db FILE` |
+| Codex | `~/.codex/state_5.sqlite` and the adjacent `sessions/` directory | Turns, tool activity, structured questions, and reported context usage | `--codex-db FILE` |
+| Claude Code | `~/.claude/projects/` | Sessions, subtasks, tool results, and questions and answers from `AskUserQuestion` | `--claude-root DIR` |
+| DeepSeek Harness (DSH) | `~/.dsh/sessions/` | v4 logs, tool calls, approval requests, and their responses | `--dsh-root DIR` or `--dsh-log FILE` |
+| ZCode | `~/.zcode/cli/db/db.sqlite` | Tool runs, retries, results, and turn completion | `--zcode-db FILE` |
 
-Codex 和 Claude Code 也会分别读取 `CODEX_HOME` 和 `CLAUDE_CONFIG_DIR`。如需改路径，把相应参数加到 `serve` 命令末尾。工作台底部的「查看采集来源」以及运行诊断里的「采集入库」都能核对连接状态。
+ShiftKat also honors `CODEX_HOME` for Codex and `CLAUDE_CONFIG_DIR` for Claude Code. Append an override to the `serve` command to change a source path. Check the connection under **查看采集来源** (View sources) at the foot of the dashboard or **采集入库** (Ingestion) in Diagnostics.
 
 </details>
 
 <a name="event-flow"></a>
 
-## 一条提醒怎样产生
+## How alerts work
 
-[![四个客户端的本机记录写入 SQLite。事件判断把会话进展送到工作台，把需要介入的事项交给独立的通知队列，再按渠道授权和订阅投递。](docs/assets/session-flow.png)](docs/assets/session-flow.svg)
+[![Session records flow into SQLite. Event rules update the dashboard for all sessions and queue alerts that need attention for delivery to enabled channels.](docs/assets/session-flow-en.png)](docs/assets/session-flow-en.svg)
 
-| 工作台显示 | 什么会触发它 | 收到后可以做什么 |
+| Alert | What triggers it | What you can do |
 | --- | --- | --- |
-| **等你决定** | 原客户端留下尚未解决的结构化问题或审批 | 查看原题和选项，回到对应会话答复 |
-| **任务已停** | 来源明确记录本轮因错误停止 | 核对失败原因与最近动作，再决定是否重试 |
-| **等你验收** | agent 明确请你检查，而且能匹配到本轮的交付文件 | 打开文件核对，在工作台标为已验收 |
-| **上下文将满** | 同一会话的实测占用达到 **85%**，达到 **95%** 再升级一次 | 复制交接摘要，在原客户端压缩上下文，必要时带着摘要开启新会话 |
+| **Decision needed** | The client records an unanswered question or approval request. | Read the original question and options, then respond in the client that asked. |
+| **Task stopped** | The client records that an error ended the current turn. | Inspect the error and the last action before deciding whether to retry. |
+| **Ready for review** | The agent asks you to review its work, and ShiftKat can identify a file delivered in that turn. | Open the file, check it, and mark it as reviewed on the dashboard. |
+| **Context nearly full** | Measured usage reaches **85%** of the session’s context window. A second alert fires at **95%**. | Copy the handoff summary, compact the context in the client, and start a fresh session with the summary if needed. |
 
-上下文预警可以和「运行中」同时出现。当前使用 Codex 同一次采样提供的占用量与有效窗口容量，低于 **75%** 后才重新允许下一轮预警。来源缺少会话创建时间或容量时，详情会标明数据缺失。
+An agent can keep working while a context alert is open. ShiftKat currently uses Codex samples that report both usage and effective window size in the same record. Usage must fall below **75%** before a new alert cycle can begin. Session details indicate when the source omits a start time or context capacity.
 
-在**运行诊断**中，选择一个会话，点「采集入库」「事件判断」或「通知队列」切换「生效配置」和「本次事件」。如果群里没出现某条消息，可以在这里核对该渠道的订阅和平台回执。[查看运行诊断截图](docs/assets/diagnostics-demo.png)
+To investigate a missed alert, open **运行诊断** (Diagnostics), pick a session, and select **采集入库** (Ingestion), **事件判断** (Event rules), or **通知队列** (Alert queue). Switch between **生效配置** (Active settings) and **本次事件** (This event) to see which alerts the channel subscribes to and whether the platform acknowledged delivery. [View the diagnostics screenshot](docs/assets/diagnostics-demo.png)
 
 <a name="notifications"></a>
 
-## 配置通知
+## Set up notifications
 
-| 渠道 | 如何开启 |
+| Channel | Setup |
 | --- | --- |
-| **macOS 系统提醒** | 首次配对打开工作台时，在系统弹窗点「允许」。右上角「系统提醒」可检查状态、发送测试。通知助手支持 macOS 12 及以上版本。 |
-| **钉钉机器人** | 在「通知渠道 → 钉钉机器人」填写企业内部应用的 Client ID（AppKey）、Client Secret、Robot Code 和目标群的 OpenConversationId，并确保机器人已加入该群。 |
-| **飞书机器人** | 在「通知渠道 → 飞书机器人」填写目标群自定义机器人的 Webhook。群开启了签名校验时，再填写签名密钥。 |
+| **macOS** | Choose **Allow** in the system prompt when you first open the paired dashboard. Use **系统提醒** (System notifications) in the upper right to check permission or send a test. The notification helper supports macOS 12 and later. |
+| **DingTalk** | Under **通知渠道 → 钉钉机器人** (Notification channels → DingTalk), enter your internal app’s Client ID (AppKey), Client Secret, Robot Code, and the target group’s OpenConversationId. Add the bot to that group. |
+| **Feishu** | Under **通知渠道 → 飞书机器人** (Notification channels → Feishu), enter the target group’s custom bot webhook. If the group uses signature verification, enter the signing secret as well. |
 
-两个群渠道初始均关闭。勾选希望发到该群的提醒类型，打开「启用群通知」并保存。点击「向已保存的目标群发送测试」核对收件。平台凭据加密保存在本机，密钥文件位于数据库旁，文件名以 `.channels.key` 结尾。迁移渠道配置时请一起备份数据库和密钥。[钉钉应用机器人说明](https://open-dingtalk.github.io/developerpedia/docs/learn/bot/appbot/overview/) · [飞书自定义机器人说明](https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot?lang=zh-CN)
+Both group channels are off by default. Choose the alert types for each group, select **启用群通知** (Enable group notifications), and save. Use **向已保存的目标群发送测试** (Send a test to the saved group) to check delivery. ShiftKat encrypts channel credentials locally. To migrate your settings, move the database and its adjacent `.channels.key` file together. [DingTalk app bot guide (Chinese)](https://open-dingtalk.github.io/developerpedia/docs/learn/bot/appbot/overview/) · [Feishu custom bot guide](https://open.feishu.cn/document/client-docs/bot-v3/add-custom-bot?lang=en-US)
 
 <details>
-<summary><strong>让 AI 解释进展和待答问题（可选）</strong></summary>
+<summary><strong>Optional AI explanations</strong></summary>
 
-默认使用原生会话证据。配置兼容 Chat Completions 的模型后，ShiftKat 会尝试把进展和待决问题的影响说清楚。模型响应慢或缺少依据时，工作台仍显示原始问题。展开会话详情里的「AI 判断依据」可核对实际引用。
+By default, ShiftKat shows what the client recorded. Connect a Chat Completions-compatible model to summarize progress and explain the implications of a pending decision. If the model is slow or its explanation lacks supporting evidence, the dashboard shows the original question. Open **AI 判断依据** (Evidence for the AI explanation) in session details to inspect the cited records.
 
-在启动服务的终端里设置以下变量，再启动或重启服务。示例假定本机已有兼容接口，请将模型名替换为该服务实际提供的名称。
+Set these variables in the terminal where you start the service. This example assumes a compatible local endpoint. Replace the model name with one your endpoint serves.
 
 ```sh
 export SHIFTKAT_AI_URL='http://127.0.0.1:11434/v1/chat/completions'
-export SHIFTKAT_AI_MODEL='你的模型名'
+export SHIFTKAT_AI_MODEL='your-model-name'
 npm run -s shiftkat -- serve --db .local/shiftkat.sqlite
 ```
 
-接口需要鉴权时，通过环境变量 `SHIFTKAT_AI_KEY` 提供密钥。选择远程模型时，用于解释的会话证据会发送到你配置的服务地址。
+If the endpoint requires authentication, set `SHIFTKAT_AI_KEY` in the environment. When you choose a remote model, ShiftKat sends the session evidence used for the explanation to that endpoint.
 
 </details>
 
 <a name="team-image"></a>
 
-## 生成一张能发到群里的工作图
+## Share a team snapshot
 
-在工作台点「生成团队工作图」，勾选工位，编辑要公开的项目名、角色、动作和成果。检查预览后点「保存 PNG」。预览会固定在打开的那一刻，后台会话继续更新也不会改变准备分享的画面。
+On the dashboard, select **生成团队工作图** (Create team snapshot). Choose the agents to include and edit the project name, roles, activities, and results you want to share. The preview captures the moment you open it, so you can review the wording while the agents carry on. Select **保存 PNG** (Save PNG) when it is ready for your group chat.
 
-<p align="center"><a href="overview/team-preview.png"><img src="overview/team-preview.png" width="520" alt="团队工作图样例，迁移说明在等验收，导出实现和附件回归分别显示自己的进展。"></a></p>
+<p align="center"><a href="overview/team-preview.png"><img src="overview/team-preview.png" width="520" alt="Sample team snapshot showing migration notes ready for review alongside progress on export implementation and attachment testing."></a></p>
 
-## 开发与验证
+## Development and verification
 
 ```sh
 npm run typecheck
 npm test
 ```
 
-要单独验证「重复读取同一批事件只产生一份提醒」，可以用随仓库提供的合成样例回放。在完成构建的项目中执行下面的命令，再次对同一数据库运行 `replay` 即可比较计数。回放仅写入本地模拟回执。
+To check that rereading the same events does not send duplicate alerts, replay the included synthetic fixture. After building the project, run the commands below, then repeat `replay` against the same database and compare the counts. The replay writes simulated delivery receipts locally.
 
 ```sh
 mkdir -p .local
@@ -124,4 +126,4 @@ npm run -s shiftkat -- replay --db .local/replay.sqlite --input verification/fix
 npm run -s shiftkat -- status --db .local/replay.sqlite
 ```
 
-[采集与判断源码](src/) · [网页和离线演示](overview/) · [macOS 通知助手](native/macos/) · [自动化测试](tests/)
+[Event collection and processing](src/) · [Dashboard and offline demo](overview/) · [macOS notification helper](native/macos/) · [Tests](tests/)

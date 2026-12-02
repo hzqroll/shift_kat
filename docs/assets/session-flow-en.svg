@@ -1,0 +1,53 @@
+<svg lang="en" xmlns="http://www.w3.org/2000/svg" width="1160" height="308" viewBox="0 0 1160 308" role="img" aria-labelledby="title description" data-quality-profile="showcase">
+<title id="title">How ShiftKat turns local session records into dashboard updates and alerts</title>
+<desc id="description">Ingestion stores local records from four clients in SQLite. Event rules update the dashboard for every session. Items that need attention go to an alert queue, which tracks delivery to enabled macOS, DingTalk, or Feishu channels.</desc>
+<defs><marker id="arrow" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto"><path d="M1 1 8 4 1 7" fill="none" stroke="#d4ac77" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif}.title{font-family:Georgia,"STIX Two Text",serif;font-size:21px;font-weight:600;fill:#f1ecdc}.body{font-size:15px;fill:#cecebc}</style>
+<rect data-graph-role="background" width="1160" height="308" rx="8" fill="#11160f"/>
+<path data-graph-role="edge" data-edge-id="clients-store" data-source="clients" data-target="store" d="M223 153 H265" fill="none" stroke="#d4ac77" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-graph-role="edge" data-edge-id="store-judge" data-source="store" data-target="judge" d="M431 153 H473" fill="none" stroke="#d4ac77" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-graph-role="edge" data-edge-id="judge-desk" data-source="judge" data-target="desk" d="M670 122 H706 V76 H742" fill="none" stroke="#d4ac77" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-graph-role="edge" data-edge-id="judge-outbox" data-source="judge" data-target="outbox" d="M670 186 H706 V231 H742" fill="none" stroke="#d4ac77" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path data-graph-role="edge" data-edge-id="outbox-channels" data-source="outbox" data-target="channels" d="M926 231 H971" fill="none" stroke="#d4ac77" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<g id="clients" data-graph-role="node" data-node-id="clients" data-graph-bounds="24 89 223 217">
+  <rect x="24" y="89" width="199" height="128" rx="5" fill="#1a2018" stroke="#495242" stroke-width="1.4"/>
+  <g transform="translate(38 103)" stroke="#abcaac" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="3" width="20" height="17" rx="2"/><path d="m6 8 4 4-4 4m7 0h4"/></g>
+  <text class="title" x="71" y="124">Clients</text>
+  <text class="body" x="39" y="159">Codex · Claude Code</text>
+  <text class="body" x="39" y="182">DSH · ZCode</text>
+</g>
+<g id="store" data-graph-role="node" data-node-id="store" data-graph-bounds="265 89 431 217">
+  <rect x="265" y="89" width="166" height="128" rx="5" fill="#1a2018" stroke="#495242" stroke-width="1.4"/>
+  <g transform="translate(279 103)" stroke="#abcaac" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v12c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/></g>
+  <text class="title" x="312" y="124">Ingestion</text>
+  <text class="body" x="280" y="159">Read local records</text>
+  <text class="body" x="280" y="182">Write to SQLite</text>
+</g>
+<g id="judge" data-graph-role="node" data-node-id="judge" data-graph-bounds="473 89 670 217">
+  <rect x="473" y="89" width="197" height="128" rx="5" fill="#25251a" stroke="#8d7753" stroke-width="1.4"/>
+  <g transform="translate(487 103)" stroke="#e7bc82" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12h4c5 0 4-6 8-6h3M9 12c5 0 4 6 8 6h3"/><circle cx="4" cy="12" r="2"/><path d="m17 3 3 3-3 3m0 6 3 3-3 3"/></g>
+  <text class="title" x="520" y="124">Event rules</text>
+  <text class="body" x="488" y="159">Match session and turn</text>
+  <text class="body" x="488" y="182">Optional AI explanation</text>
+</g>
+<g id="desk" data-graph-role="node" data-node-id="desk" data-graph-bounds="742 25 1136 127">
+  <rect x="742" y="25" width="394" height="102" rx="5" fill="#1a2018" stroke="#495242" stroke-width="1.4"/>
+  <g transform="translate(756 39)" stroke="#abcaac" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M7 22h10m-5-4v4M6 8h12M6 12h8"/></g>
+  <text class="title" x="789" y="60">Dashboard</text>
+  <text class="body" x="757" y="86">Show all sessions. Pin items that need you.</text>
+</g>
+<g id="outbox" data-graph-role="node" data-node-id="outbox" data-graph-bounds="742 178 926 283">
+  <rect x="742" y="178" width="184" height="105" rx="5" fill="#1a2018" stroke="#495242" stroke-width="1.4"/>
+  <g transform="translate(756 192)" stroke="#e7bc82" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h9M3 6h.3M3 12h.3M3 18h.3"/></g>
+  <text class="title" x="789" y="213">Alert queue</text>
+  <text class="body" x="757" y="239">If you need to act</text>
+  <text class="body" x="757" y="262">Deduplicate and track</text>
+</g>
+<g id="channels" data-graph-role="node" data-node-id="channels" data-graph-bounds="971 178 1136 283">
+  <rect x="971" y="178" width="165" height="105" rx="5" fill="#1a2018" stroke="#495242" stroke-width="1.4"/>
+  <g transform="translate(985 192)" stroke="#e7bc82" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M4 17h16c-3-3-3-5-3-8a5 5 0 0 0-10 0c0 3 0 5-3 8zM9 20a4 4 0 0 0 6 0"/></g>
+  <text class="title" x="1018" y="213">Channels</text>
+  <text class="body" x="986" y="239">macOS notifications</text>
+  <text class="body" x="986" y="262">DingTalk · Feishu</text>
+</g>
+</svg>
