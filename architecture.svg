@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="635" viewBox="0 0 1280 635" role="img">
+<title>ShiftKat 如何分工</title>
+<defs><marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#637587"/></marker></defs>
+<rect width="1280" height="635" fill="#fff"/>
+<g font-family="PingFang SC,Heiti SC,Helvetica Neue,sans-serif">
+<text x="48" y="64" font-size="36" font-weight="650" fill="#142e46">ShiftKat 如何分工</text>
+<text x="48" y="104" font-size="21" font-weight="400" fill="#405369">用户的 Agent 执行原任务。秘书在本机采集事实、解释进展，并把需要人处理的事送出来。</text>
+<path d="M402 235 H456" stroke="#637587" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M816 235 H870" stroke="#637587" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M1050 322 V374" stroke="#637587" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M878 460 H824" stroke="#637587" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M464 460 H410" stroke="#637587" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="48" y="150" width="354" height="172" rx="12" fill="#ecfdf5" stroke="#087458" stroke-opacity=".45"/>
+<text x="68" y="188" font-size="23" font-weight="650" fill="#087458">四个客户端 · 被观察对象</text>
+<text x="68" y="227" font-size="18" font-weight="400" fill="#405369">ZCode、DeepSeek Harness</text>
+<text x="68" y="258" font-size="18" font-weight="400" fill="#405369">Codex、Claude Code</text>
+<text x="68" y="289" font-size="18" font-weight="400" fill="#405369">主会话、子 Agent、轮次</text>
+<rect x="464" y="150" width="352" height="172" rx="12" fill="#ecfdf5" stroke="#087458" stroke-opacity=".45"/>
+<text x="484" y="188" font-size="23" font-weight="650" fill="#087458">Source → Intake</text>
+<text x="484" y="227" font-size="18" font-weight="400" fill="#405369">按客户端能力读取公开事件</text>
+<text x="484" y="258" font-size="18" font-weight="400" fill="#405369">关联会话与轮次，去重、记游标</text>
+<text x="484" y="289" font-size="18" font-weight="400" fill="#405369">原始证据引用写入本地 SQLite</text>
+<rect x="878" y="150" width="354" height="172" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-opacity=".45"/>
+<text x="898" y="188" font-size="23" font-weight="650" fill="#2563eb">Router · 管理观察任务</text>
+<text x="898" y="227" font-size="18" font-weight="400" fill="#405369">新会话建立观察工单与订阅</text>
+<text x="898" y="258" font-size="18" font-weight="400" fill="#405369">已关联事件送入对应观察任务</text>
+<text x="898" y="289" font-size="18" font-weight="400" fill="#405369">定时到期也可触发处理</text>
+<rect x="878" y="382" width="354" height="172" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-opacity=".45"/>
+<text x="898" y="420" font-size="23" font-weight="650" fill="#2563eb">Worker · 只读分析</text>
+<text x="898" y="459" font-size="18" font-weight="400" fill="#405369">对照用户目标、计划与实际动作</text>
+<text x="898" y="490" font-size="18" font-weight="400" fill="#405369">提取影响、测试结果和文件位置</text>
+<text x="898" y="521" font-size="18" font-weight="400" fill="#405369">提交带证据的 Report</text>
+<rect x="464" y="382" width="352" height="172" rx="12" fill="#f5f3ff" stroke="#7042ac" stroke-opacity=".45"/>
+<text x="484" y="420" font-size="23" font-weight="650" fill="#7042ac">处理 Report · 更新首页</text>
+<text x="484" y="459" font-size="18" font-weight="400" fill="#405369">展开原计划、进展和子任务</text>
+<text x="484" y="490" font-size="18" font-weight="400" fill="#405369">Router 决定提醒对象和时机</text>
+<text x="484" y="521" font-size="18" font-weight="400" fill="#405369">通知意图与依据持久化</text>
+<rect x="48" y="382" width="354" height="172" rx="12" fill="#f5f3ff" stroke="#7042ac" stroke-opacity=".45"/>
+<text x="68" y="420" font-size="23" font-weight="650" fill="#7042ac">Outbox → 用户</text>
+<text x="68" y="459" font-size="18" font-weight="400" fill="#405369">系统通知、钉钉分渠道投递</text>
+<text x="68" y="490" font-size="18" font-weight="400" fill="#405369">重试前核对投递记录和资格</text>
+<text x="68" y="521" font-size="18" font-weight="400" fill="#405369">用户打开产物或回原会话操作</text>
+<text x="48" y="603" font-size="19" font-weight="400" fill="#405369">蓝色为秘书内部的分工。即使发现偏离计划，原会话也继续按客户端自身状态运行。</text>
+</g></svg>

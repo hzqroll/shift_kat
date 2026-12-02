@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+  <title>通知渠道 · ShiftKat</title><link rel="stylesheet" href="terminal.css"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="sentinel.css">
+  <script defer src="sentinel.js"></script><script defer src="channels.js"></script>
+</head><body class="channel-page">
+<a class="skip" href="#main">跳到渠道设置</a>
+<header class="bar"><div class="bar-inner"><a class="brand" id="brandHome" href="index.html"><img class="kat-logo" src="brand.png" alt="">ShiftKat<span class="brand-caption">实时哨兵</span></a>
+<nav aria-label="工作空间"><a id="workLink" href="index.html">工作台</a><a id="diagLink" href="diagnostics.html">运行诊断</a><a href="#main" aria-current="page">通知渠道</a></nav><span class="channel-mode" id="channelMode">离线演示</span></div></header>
+<main class="main" id="main"><header class="channel-head"><h1>通知渠道</h1><p>选择哪些事值得发到群里。</p></header>
+<p id="channelGate" role="status" hidden></p>
+<div id="channelPanel" hidden><div class="provider-tabs" role="group" aria-label="机器人渠道"><button data-provider="dingtalk" aria-pressed="true">钉钉机器人 <small id="dingState"></small></button><button data-provider="feishu" aria-pressed="false">飞书机器人 <small id="feiState"></small></button></div>
+<div class="channel-layout"><form id="channelForm" autocomplete="off"><header><h2 id="providerTitle"></h2><button id="exampleKeys" type="button" class="text-btn" hidden>填入示例配置</button></header><p id="providerHint"></p>
+<div id="credentials"></div><label class="setting-row"><span>群备注</span><input id="groupName" maxlength="80" placeholder="例如，研发值班群"></label>
+<fieldset class="subscriptions"><legend>群里接收哪些提醒</legend><label><input type="checkbox" value="decision">等你决定</label><label><input type="checkbox" value="stopped">任务已停</label><label><input type="checkbox" value="review">等你验收</label><label><input type="checkbox" value="context">上下文将满</label></fieldset>
+<label class="channel-switch"><input id="enabled" type="checkbox">启用群通知</label>
+<div class="channel-actions"><button class="primary-btn" id="saveChannel" type="submit">保存配置</button><button class="small-btn" id="pauseChannel" type="button" hidden>暂停渠道</button></div>
+</form><section class="message-preview" aria-labelledby="messageTitle"><header><div><small>消息样例</small><h2 id="messageTitle">群里会看到什么</h2></div><img class="sentry" src="sentry.jpg" alt="守候消息的小狐獴"></header>
+<label class="preview-kind">预览提醒<select id="exampleKind"><option value="decision">等你决定</option><option value="stopped">任务已停</option><option value="context" selected>上下文将满</option><option value="review">等你验收</option></select></label>
+<p id="recipient"></p><article class="chat-bubble"><b id="bubbleType"></b><h3 id="bubbleTitle"></h3><p id="bubbleReason"></p></article>
+<button class="small-btn" id="testChannel" type="button">向已保存的目标群发送测试</button></section></div></div>
+<p id="feedback" aria-live="polite" role="status"></p></main></body></html>

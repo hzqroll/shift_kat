@@ -1,0 +1,22 @@
+:root {
+  color-scheme: dark;
+  --bg: #111412;
+  --surface: #181c19;
+  --raised: #202521;
+  --line: #384039;
+  --ink: #eeeae0;
+  --muted: #a0a79e;
+  --dim: #858e84;
+  --accent: #eac387;
+  --danger: #f4a395;
+  --good: #a5c5ab;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  accent-color: var(--accent);
+}
+::selection { background: var(--accent); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (forced-colors: active) {
+  :root { --bg: Canvas; --surface: Canvas; --raised: Canvas; --ink: CanvasText; --muted: CanvasText;
+    --dim: CanvasText; --line: ButtonText; --accent: LinkText; --danger: MarkText; --good: CanvasText; }
+}

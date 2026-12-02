@@ -1,0 +1,25 @@
+{
+  "name": "shiftkat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build --silent && vitest run",
+    "shiftkat": "node dist/src/cli.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "13.0.3",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "7.6.13",
+    "@types/node": "24.13.6",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

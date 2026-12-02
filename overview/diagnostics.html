@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>运行诊断 · ShiftKat</title>
+  <link rel="stylesheet" href="terminal.css">
+  <link rel="stylesheet" href="overview.css">
+  <link rel="stylesheet" href="themes.css">
+  <script defer src="visuals.js"></script>
+  <link rel="stylesheet" href="sentinel.css"><script defer src="sentinel.js"></script><script defer src="demo.js"></script>
+  <script defer src="pipeline.js"></script><script defer src="overview.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到运行诊断</a>
+  <header class="app-bar"><div class="bar-inner">
+    <a class="brand" id="brandHome" href="index.html" aria-label="ShiftKat 首页"><img class="kat-logo" src="brand.png" alt="">ShiftKat<span class="brand-caption">实时哨兵</span></a>
+    <nav class="app-nav" aria-label="工作空间"><a id="worklistBack" href="index.html">工作台</a><a href="#main" aria-current="page">运行诊断</a><a class="channels-link" href="channels.html">通知渠道</a></nav>
+    <div class="connection-state"><span class="demo">演示回放</span><time class="clock" id="clock"></time><button id="play" type="button" title="暂停演示" aria-label="暂停演示">Ⅱ</button></div>
+  </div></header>
+  <main id="main">
+    <div class="mast">
+      <div class="diag-hero"><div><small>实时哨兵</small><h1>运行诊断</h1></div><img class="sentry" src="sentry.jpg" alt="巡查链路的小狐獴"></div>
+      <dl class="metrics">
+        <div><dt id="activeLabel">当前活跃</dt><dd id="activeCount">—</dd></div>
+        <div><dt>近 1 小时</dt><dd id="hourCount">—</dd></div>
+        <div><dt>等待输入</dt><dd id="attentionCount">—</dd></div>
+      </dl>
+    </div>
+    <section id="connectionPanel" class="panel connection-panel" hidden aria-labelledby="connectionTitle">
+      <h2 id="connectionTitle">正在连接本机运行台</h2>
+      <p id="connectionMessage">正在读取会话。</p>
+      <form id="connectForm" hidden>
+        <label for="connectLink">完整连接链接</label>
+        <div class="connection-fields"><input id="connectLink" type="password" inputmode="url" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:…/connect/…" required><button type="submit">连接此浏览器</button></div>
+        <p id="connectFeedback" role="status"></p>
+      </form>
+    </section>
+    <div id="dashboardGrid">
+      <div class="toolbar">
+        <nav class="views" aria-label="诊断视图">
+          <a href="#topology" aria-current="page">采集链路</a>
+          <a href="#session-list">会话明细</a>
+          <a href="#outbox">通知记录</a>
+        </nav>
+        <div id="timeScope" class="filters" role="group" aria-label="会话时间范围"><button id="activeTab" aria-pressed="true">当前活跃</button><button id="hourTab" aria-pressed="false">近 1 小时</button></div>
+      </div>
+      <section id="topology" aria-label="采集链路">
+        <section id="pipeline" aria-label="全局链路"></section>
+        <details class="technical-map"><summary>会话关系图与底层事件</summary><div class="graph-layout">
+          <div class="panel graph-panel">
+            <div class="section-head"><h2>会话关系图</h2><span class="metric"><b id="rate">—</b> 事件 / 分钟</span></div>
+            <div class="map-scroller"><svg id="map" viewBox="0 0 1160 614" role="group" aria-label="会话关系图。选择客户端、会话、组件或连线查看详情。"></svg></div>
+            <div class="chart-foot"><div id="legend" aria-label="会话状态图例"></div><span>选择节点或连线查看详情</span></div>
+          </div>
+          <section id="inspector" class="panel inspection" hidden aria-label="选中对象详情"><button id="clearSelection" aria-label="关闭所选对象的详情">×</button><div id="inspectorBody"></div></section>
+        </div>
+        </details><details class="panel activity-panel"><summary>客户端采集<span>近 60 秒</span></summary><div id="trafficBars" aria-label="各客户端采集量"></div><p id="sourceStatus" class="source-status" hidden></p></details>
+      </section>
+      <section id="session-list" class="panel sessions" hidden aria-labelledby="sessionsTitle">
+        <div class="section-head"><h2 id="sessionsTitle">会话明细</h2></div>
+        <div id="handoff" aria-label="当前等待输入的会话"></div><div id="sessions"></div>
+      </section>
+      <section id="outbox" class="panel inbox" hidden aria-labelledby="inboxTitle">
+        <div class="section-head"><h2 id="inboxTitle">本地通知记录</h2><span class="count" id="noticeCount"></span></div>
+        <div id="noticeFilters" class="filters" role="group" aria-label="通知类型"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="attention" aria-pressed="false">关注记录</button><button data-filter="result" aria-pressed="false">交付</button></div>
+        <div id="ledgerFilters" class="filters" role="group" aria-label="提醒类型" hidden><button data-filter="all" aria-pressed="true">全部</button><button data-filter="decision" aria-pressed="false">等你决定</button><button data-filter="stopped" aria-pressed="false">任务已停</button><button data-filter="review" aria-pressed="false">等你验收</button><button data-filter="context" aria-pressed="false">上下文将满</button></div>
+        <div id="feed"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="detail" aria-label="诊断详情"><button id="close" aria-label="关闭详情">×</button><div id="detailBody"></div></dialog>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>接口变更说明 · DSH 示例交付物</title>
+<link rel="stylesheet" href="../terminal.css">
+<style>
+body { max-width: 42em; margin: auto; padding: 1.4em; color: var(--ink); background: var(--bg); font: 16px/1.7 var(--font-sans); }
+h1 { font-size: 1.6em; margin: .2em 0; }
+h2 { font-size: 1.12em; margin: 1.2em 0 .2em; }
+p { margin: .3em 0; }
+small { color: var(--muted); }
+code { color: var(--accent); font-family: var(--font-mono); overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<small>离线回放 · DSH · 导出接口变更说明</small>
+<h1>接口变更说明</h1>
+<p>本次交付记录中文文件名迁移时，导出接口与附件下载需要分别核对的行为。</p>
+<h2>1. 接口行为</h2>
+<p>导出接口通过 <code>Content-Disposition</code> 返回建议保存的文件名。导出与附件下载都使用公共文件名编码函数。</p>
+<h2 id="migration">2. 迁移步骤 · 请验收</h2>
+<ol><li>从导出入口下载名为“月报 11月.csv”的文件，确认保存时名称可读且扩展名正确。</li><li>用同名附件走一次附件下载入口，核对空格和中文都保留。</li><li>在当前改动上重跑回归测试，记录运行的工作区版本，再决定是否提交。</li></ol>
+<p>若需调整，请回到 DeepSeek Harness 的“导出接口变更说明”会话，指出对应的步骤。</p>
+<script>
+if (window.parent !== window) window.parent.postMessage({artifactId:"export-api-guide",ready:true},"*");
+</script>
+</body></html>

@@ -1,0 +1,8 @@
+{"type":"session","version":4,"id":"session-approval-example","createdAt":1795824000000}
+{"type":"turn/start","seq":0,"time":1795824001000,"data":{"turn":1}}
+{"type":"session/title","seq":1,"time":1795824002000,"data":{"title":"确认示例操作"}}
+{"type":"tool/call","seq":2,"time":1795824003000,"data":{"turn":1,"step":1,"callId":"call-1","name":"Bash","arguments":"{}"}}
+{"type":"approval/asked","seq":3,"time":1795824004000,"data":{"id":"approval-1","toolName":"Bash","callId":"call-1","reason":"示例"}}
+{"type":"user/message","seq":4,"time":1795824005000,"data":{"role":"user","content":[{"type":"text","text":"稍后处理"}]}}
+{"type":"approval/decided","seq":5,"time":1795824006000,"data":{"id":"approval-1","outcome":"allowed-once"}}
+{"type":"turn/end","seq":6,"time":1795824007000,"data":{"turn":1,"reason":{"kind":"completed"}}}

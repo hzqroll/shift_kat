@@ -1,0 +1,35 @@
+# Dependencies and build products
+node_modules/
+dist/
+coverage/
+__pycache__/
+.DS_Store
+
+# Private monitor state, credentials and client journals
+.local/
+.env
+.env.*
+.npmrc
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.key
+*.pem
+*.p12
+*.pfx
+*.log
+*.jsonl
+*.jsonl.zst
+*.jsonl.zstd
+!/verification/fixtures/two-questions.jsonl
+!/verification/fixtures/dsh-approval.jsonl
+
+# Local design exports, personal handoffs and scheduled reviews
+/output/
+/tools/codex-night-review.sh
+/implementation-tasks.md
+/zcode-tasks.md
+/review-*.md

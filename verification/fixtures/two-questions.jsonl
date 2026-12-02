@@ -1,0 +1,6 @@
+{"source":"test-source","session":"s1","turn":"t1","position":1,"eventId":41,"type":"question.opened","text":"是否继续？"}
+{"source":"test-source","session":"s1","turn":"t1","position":1,"eventId":41,"type":"question.opened","text":"是否继续？"}
+{"source":"test-source","session":"s1","turn":"t1","position":2,"eventId":42,"type":"question.answered","answersEventId":41}
+{"source":"test-source","session":"s1","turn":"t1","position":3,"eventId":49,"type":"question.opened","text":"是否继续？"}
+{"source":"test-source","session":"s1","turn":"t1","position":4,"eventId":50,"type":"session.input","text":"我稍后回来看。"}
+{"source":"test-source","session":"s1","turn":"t1","position":5,"eventId":51,"type":"question.answered","answersEventId":41}

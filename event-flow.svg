@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="726" viewBox="0 0 1280 726" role="img">
+<title>一次任务如何变成可用的提醒</title>
+<defs><marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#637587"/></marker></defs>
+<rect width="1280" height="726" fill="#fff"/>
+<g font-family="PingFang SC,Heiti SC,Helvetica Neue,sans-serif">
+<text x="48" y="64" font-size="36" font-weight="650" fill="#142e46">一次任务如何变成可用的提醒</text>
+<text x="48" y="104" font-size="21" font-weight="400" fill="#405369">示例：你让 Codex 修导出乱码。各分支可在同一轮先后发生，每次处理后继续观察。</text>
+<rect x="48" y="141" width="1184" height="110" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-opacity=".45"/>
+<text x="68" y="179" font-size="23" font-weight="650" fill="#2563eb">收到新事件或计时到期</text>
+<text x="68" y="218" font-size="18" font-weight="400" fill="#405369">按会话与轮次落库去重 → 找到观察工单 → Worker 核对最近事件 → 报告更新首页，Router 决定如何提醒</text>
+<path d="M638 251 V281 H222 V322" stroke="#637587" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M642 251 V322" stroke="#637587" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M646 251 V281 H1056 V322" stroke="#637587" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M222 503 V550" stroke="#637587" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M642 503 V550" stroke="#637587" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<path d="M1056 503 V550" stroke="#637587" fill="none" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="48" y="330" width="354" height="173" rx="12" fill="#ecfdf5" stroke="#087458" stroke-opacity=".45"/>
+<text x="68" y="368" font-size="23" font-weight="650" fill="#087458">正常推进 · 达到阈值</text>
+<text x="68" y="407" font-size="18" font-weight="400" fill="#405369">每轮满 10 分钟提醒一次，可调</text>
+<text x="68" y="438" font-size="18" font-weight="400" fill="#405369">等待用户的时间不计入</text>
+<text x="68" y="469" font-size="18" font-weight="400" fill="#405369">同批到期的会话合成一条摘要</text>
+<rect x="464" y="330" width="352" height="173" rx="12" fill="#fff7ed" stroke="#ad5015" stroke-opacity=".45"/>
+<text x="484" y="368" font-size="23" font-weight="650" fill="#ad5015">影响扩大或需要你决定</text>
+<text x="484" y="407" font-size="18" font-weight="400" fill="#405369">改到公共函数 → 说明影响</text>
+<text x="484" y="438" font-size="18" font-weight="400" fill="#405369">原 Agent 继续；同一影响去重</text>
+<text x="484" y="469" font-size="18" font-weight="400" fill="#405369">若已等输入 → 立即单独发问题</text>
+<rect x="878" y="330" width="354" height="173" rx="12" fill="#f5f3ff" stroke="#7042ac" stroke-opacity=".45"/>
+<text x="898" y="368" font-size="23" font-weight="650" fill="#7042ac">产物就绪或本轮结束</text>
+<text x="898" y="407" font-size="18" font-weight="400" fill="#405369">文件已生成 → 核对可打开位置</text>
+<text x="898" y="438" font-size="18" font-weight="400" fill="#405369">逐项核对本版需要通过的测试</text>
+<text x="898" y="469" font-size="18" font-weight="400" fill="#405369">收尾 → 总结已完成和剩余事项</text>
+<rect x="48" y="558" width="354" height="120" rx="12" fill="#ecfdf5" stroke="#087458" stroke-opacity=".45"/>
+<text x="68" y="596" font-size="23" font-weight="650" fill="#087458">钉钉与系统通知</text>
+<text x="68" y="635" font-size="18" font-weight="400" fill="#405369">“乱码已修，正在测附件下载。”</text>
+<rect x="464" y="558" width="352" height="120" rx="12" fill="#fff7ed" stroke="#ad5015" stroke-opacity=".45"/>
+<text x="484" y="596" font-size="23" font-weight="650" fill="#ad5015">给出原会话与操作指引</text>
+<text x="484" y="635" font-size="18" font-weight="400" fill="#405369">“登录改造刚提问，回会话查看。”</text>
+<rect x="878" y="558" width="354" height="120" rx="12" fill="#f5f3ff" stroke="#7042ac" stroke-opacity=".45"/>
+<text x="898" y="596" font-size="23" font-weight="650" fill="#7042ac">给出验收入口</text>
+<text x="898" y="635" font-size="18" font-weight="400" fill="#405369">“14:00，v1 附件测试通过。”</text>
+</g></svg>
